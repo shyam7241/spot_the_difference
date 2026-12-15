@@ -111,6 +111,8 @@ def step_upload(ep: int, schedule_date: Optional[str] = None) -> Optional[str]:
     try:
         from pipeline.uploader import upload_video, upload_thumbnail, schedule_publish
         vid = upload_video(ep, vp)
+        Path(state_file).write_text(vid)   # save before thumbnail so ID is never lost
+        log(ep, f"upload done → {vid}")
         if Path(tp).exists():
             upload_thumbnail(vid, tp)
         if schedule_date:
@@ -118,8 +120,6 @@ def step_upload(ep: int, schedule_date: Optional[str] = None) -> Optional[str]:
             publish_at = f"{schedule_date}T09:00:00Z"
             schedule_publish(vid, publish_at)
             log(ep, f"scheduled → {publish_at}")
-        Path(state_file).write_text(vid)
-        log(ep, f"upload done → {vid}")
         return vid
     except Exception as e:
         log(ep, f"upload FAILED: {e}")
