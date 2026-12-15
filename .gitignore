@@ -1,0 +1,43 @@
+# Rendered videos (too large for git, ~360 MB each)
+*.mp4
+*.wav
+
+# Credentials — NEVER commit these
+client_secret.json
+youtube_token.pickle
+gmail_token.pickle
+gmail_app.txt
+
+# Pipeline state (machine-specific, not shared)
+pipeline_logs/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# Playwright browser profile (machine-specific, contains session cookies)
+chrome_profile/
+
+# Credentials and secrets
+google_oauth_client
+*.pickle
+
+# Log files
+*.log
+render_long*.log
+
+# Test/scratch images and debug stills
+chk.png
+stills/
+stills_long/
+
+# macOS
+.DS_Store
+
+# Windows
+Thumbs.db
+desktop.ini
